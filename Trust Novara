@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trust Novara — Aapka Trusted Partner</title>
+<meta name="description" content="Trust Novara — Helping communities with honesty and transparency worldwide." />
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --accent:#1e90ff; --muted:#555555;
+    font-family:'Segoe UI', Roboto, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:#222;}
+  a{text-decoration:none;color:var(--accent);}
+  .container{max-width:1100px;margin:0 auto;padding:20px;}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 0;}
+  .brand{font-weight:700;font-size:24px;color:var(--accent);}
+  nav a{margin-left:18px;font-weight:600;color:var(--muted);}
+  section{margin-top:36px;}
+  h1,h2,h3{margin:0 0 12px;}
+  p{margin:0 0 12px;line-height:1.5;color:var(--muted);}
+  .btn{background:var(--accent);color:#fff;padding:10px 18px;border-radius:8px;border:none;cursor:pointer;}
+  .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.08);margin-bottom:12px;}
+  footer{margin-top:40px;padding:20px 0;text-align:center;color:var(--muted);font-size:14px;}
+  form input, form textarea{width:100%;padding:10px;margin-top:6px;margin-bottom:12px;border-radius:6px;border:1px solid #ccc;}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="brand">Trust Novara</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="home">
+    <h1>Welcome to Trust Novara</h1>
+    <p>Aapke liye, aur duniya ke liye ek transparent aur reliable trust. Hum communities ki madad karte hain honesty aur commitment ke sath.</p>
+    <button class="btn" onclick="location.href='#contact'">Get Involved</button>
+  </section>
+
+  <section id="about">
+    <h2>About Trust Novara</h2>
+    <p>Trust Novara ka mission hai logon ki help karna, education, health, aur community development projects ke zariye. Humara team fully dedicated hai aur hum transparency aur honesty me believe karte hain.</p>
+    <p><strong>Founder:</strong> Ali Khan</p>
+  </section>
+
+  <section id="projects">
+    <h2>Our Projects</h2>
+    <div class="card">
+      <h3>Community Health</h3>
+      <p>Hum free medical camps aur awareness programs organize karte hain, taake health accessible ho sab ke liye.</p>
+    </div>
+    <div class="card">
+      <h3>Education Support</h3>
+      <p>Underprivileged students ke liye scholarships aur study material provide karte hain.</p>
+    </div>
+    <div class="card">
+      <h3>Environment</h3>
+      <p>Tree plantation aur clean-up drives organize karte hain local communities me.</p>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>What People Say</h2>
+    <div class="card">
+      <p>"Trust Novara ne humari community me bohot positive impact create kiya. Truly reliable!" – Sara, Volunteer</p>
+    </div>
+    <div class="card">
+      <p>"Transparent aur honest organization. Hum hamesha support karte hain unko." – Rehan, Donor</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form onsubmit="return sendMail()">
+      <label for="name">Name</label>
+      <input id="name" name="name" placeholder="Your name" required />
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="you@example.com" required />
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="Your message..." required></textarea>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Trust Novara. All rights reserved.
+  </footer>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+function sendMail(){
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const msg = document.getElementById('message').value.trim();
+  if(!name || !email || !msg) return false;
+  const subject = encodeURIComponent('Contact from ' + name);
+  const body = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + msg);
+  location.href = 'mailto:contact@trustnovara.org?subject=' + subject + '&body=' + body;
+  return false;
+}
+</script>
+</body>
+</html>
